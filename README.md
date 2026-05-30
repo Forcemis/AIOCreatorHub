@@ -1,112 +1,131 @@
-# AIOCreatorHub
+# Creator Hub — Vercel Ready App
 
-A modern Vite + React application for creative content creators.
+Creator Hub is a Vite + React frontend prototype for a creator campaign platform.
+
+## ✨ Features
+
+- 🎯 Creator campaign marketplace
+- 📋 Proof submission board
+- 🏆 Creator leaderboard
+- 📊 Dashboard stats
+- 📱 Responsive landing page
+- ⚡ Vite for fast dev experience
+- ⬇️ SPA routing via `vercel.json`
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js (v16 or higher)
+
+- Node.js 16+
 - npm or yarn
 
-### Installation
+### Local Development
 
 ```bash
 # Install dependencies
 npm install
-```
 
-### Development
-
-```bash
-# Start the development server
+# Start dev server (http://localhost:5173)
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173`
-
-### Build
+## 🏗️ Build
 
 ```bash
 # Build for production
 npm run build
-```
 
-This creates an optimized build in the `dist` directory.
-
-### Preview
-
-```bash
-# Preview the production build locally
+# Preview production build locally
 npm run preview
 ```
 
-## 📦 Vercel Deployment
+The `dist/` folder is ready for deployment.
 
-This project is ready for deployment on Vercel. Follow these steps:
+## 🌐 Deploy to Vercel
 
 ### Automatic Deployment (Recommended)
 
 1. Push this repository to GitHub
 2. Go to [Vercel Dashboard](https://vercel.com/dashboard)
-3. Click "Add New" → "Project"
+3. Click **Add New** → **Project**
 4. Import your GitHub repository
-5. Vercel will automatically detect it as a Vite project
-6. Click "Deploy"
+5. Vercel auto-detects Vite and sets:
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+   - **Install Command**: `npm install`
+6. Click **Deploy**
 
-### Manual Deployment
+### Manual Deployment with Vercel CLI
 
 ```bash
-# Install Vercel CLI
+# Install Vercel CLI globally
 npm i -g vercel
 
-# Deploy
+# Deploy from project root
 vercel
 ```
 
-### Environment Configuration
+Follow the prompts to deploy.
 
-If you need environment variables:
+### Environment Variables
 
-1. Create a `.env.local` file locally (not committed to git)
+If your app needs environment variables:
+
+1. Create `.env.local` locally (git-ignored)
 2. Add your variables
-3. In Vercel Dashboard, go to Settings → Environment Variables
+3. In Vercel Dashboard: **Settings** → **Environment Variables**
 4. Add the same variables there
+5. Redeploy for changes to take effect
 
-### Build Settings
+## 🔧 Vite Configuration
 
-- **Framework**: Vite
-- **Build Command**: `npm run build`
-- **Output Directory**: `dist`
-- **Install Command**: `npm install`
+The `vite.config.js` is set up for optimal production builds:
 
-## 📝 Project Structure
+```js
+- React plugin enabled
+- ESNext target for modern browsers
+- Terser minification
+```
+
+## 📁 Project Structure
 
 ```
-AIOCreatorHub/
+.
+├── index.html          # HTML entry point
+├── package.json        # Dependencies
+├── vite.config.js      # Vite config
+├── vercel.json         # SPA rewrite rules
 ├── src/
-│   ├── App.jsx          # Main App component
-│   ├── App.css          # App styles
-│   ├── main.jsx         # Entry point
-│   └── index.css        # Global styles
-├── index.html           # HTML template
-├── vite.config.js       # Vite configuration
-├── package.json         # Dependencies and scripts
-└── README.md           # This file
+│   ├── main.jsx       # React entry
+│   ├── App.jsx        # Main app component
+│   └── styles.css     # Global styles
+└── dist/              # Build output (generated)
 ```
 
-## 🛠️ Available Scripts
+## 📦 Dependencies
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint (when configured)
+- **React 18**: UI library
+- **Vite**: Build tool & dev server
+- **lucide-react**: Icon library
+
+## 🎨 Next Steps
+
+This is a clean frontend prototype. To extend:
+
+- Connect **Supabase** for creator/brand accounts
+- Add campaign CRUD dashboard
+- Implement proof upload with storage
+- Build review/approve workflow
+- Integrate wallet login for rewards
+- Add analytics tracking
 
 ## 📚 Learn More
 
-- [Vite Documentation](https://vitejs.dev/)
-- [React Documentation](https://react.dev/)
-- [Vercel Documentation](https://vercel.com/docs)
+- [Vite Docs](https://vitejs.dev/)
+- [React Docs](https://react.dev/)
+- [Vercel Docs](https://vercel.com/docs)
+- [Lucide React](https://lucide.dev/)
 
-## 📄 License
+## 📝 License
 
 MIT
